@@ -18,13 +18,14 @@ section{padding-top:54px}h2{font-size:31px;letter-spacing:-1.5px;margin:0}#count
 <section id="gallery"><div class="bar"><h2>한 장씩 골라요　<span id="count"></span></h2><div class="tools"><select id="filter" aria-label="종류"><option value="a">전체 페이지</option><option value="b" selected>색칠 도안</option><option value="c">표지·목차·활동지</option></select><input type="search" id="q" placeholder="강아지, 꽃, 바다…" aria-label="제목 검색"></div></div><div class="grid" id="grid"></div><button class="more" id="more">더 보기</button></section>
 <section id="fresh"><h2>2027년 달력</h2><p class="choice">버전 1과 버전 2, 취향껏 골라 쓰세요!</p>
 <div class="guide"><h3>배경화면 설정 방법</h3><p>원하는 달의 JPG를 다운로드하세요. ZIP으로 받았다면 먼저 압축을 풀어 주세요.</p>
+<p><b>PC용 달력은 작업 표시줄을 위해 아래쪽을 비워 두었어요.</b> 기존 달력을 사용 중이라면 새로 내려받아 다시 설정해 주세요.</p>
 <p><b>Windows PC</b>　다운로드 폴더에서 달력 JPG 파일을 마우스 오른쪽 버튼으로 클릭한 뒤 <strong>‘바탕 화면 배경으로 설정’</strong>을 선택하세요.</p>
 <details><summary>휴대폰 설정 방법 보기</summary>
 <p><b>갤럭시</b>　갤러리에서 달력을 열고 더보기(⋮) → 배경화면으로 설정 → 홈 화면 또는 잠금화면을 선택하세요.</p>
 <p><b>아이폰</b>　달력을 사진 앱에 저장한 뒤 설정 → 배경화면 → 새로운 배경화면 추가 → 사진에서 달력을 고르고 ‘추가’를 누르세요.</p></details></div>
 <div class="vone"><div class="bar"><div><small>버전 1</small><h3>PC·휴대폰 달력</h3></div><select id="pick" aria-label="2027년 달력 월"></select></div>
  <div class="pair"><div><img id="pc" loading="lazy" alt="PC 달력"><a id="pcLink" download></a><small>3840 × 2160　·　4K JPG</small></div><div><img id="phone" loading="lazy" alt="휴대폰 달력"><a id="phoneLink" download></a><small>2160 × 3840　·　4K JPG</small></div></div>
- <div class="links"><a download="자봉이_2027_PC.zip" href="2027/pc.zip">PC 12개월 ZIP ↓</a><a download="자봉이_2027_휴대폰.zip" href="2027/phone.zip">휴대폰 12개월 ZIP ↓</a></div></div></section>
+ <div class="links"><a download="자봉이_2027_PC_여백.zip" href="2027/pc.zip?v=2">PC 12개월 ZIP ↓</a><a download="자봉이_2027_휴대폰.zip" href="2027/phone.zip">휴대폰 12개월 ZIP ↓</a></div></div></section>
 <section id="calendar"><img id="wall" alt="선택한 달의 배경화면 미리보기"><div><small>버전 2</small><h3>해상도별 PC 달력</h3><p>화면에 맞춰 FHD, QHD, 4K 중에서 골라 받으세요. 2026년 11월과 12월도 있어요.</p><select id="month" aria-label="달력 연월"></select><div class="links" id="sizes"></div></div></section>
 <section id="emoji"><div class="bar"><div><small>자봉이 디지털 굿즈　·　PNG 39종</small><h2>자봉이 3D 이모티콘</h2></div><div class="links"><a href="emoji/jabong-39.zip" download="자봉이_3D_이모티콘_39종.zip">39종 전체 받기 ↓</a></div></div><p>그림을 누르면 크게 볼 수 있어요. 원본 PNG에는 배경이 포함되어 있으며 일부는 체크무늬입니다.</p><div class="faces" id="faces"></div><button id="allFaces" class="more" aria-expanded="false" aria-controls="faces">이모티콘 39종 모두 보기</button></section></main>
 <dialog id="facebox"><div class="bar"><strong id="facename"></strong><button onclick="$('facebox').close()">닫기 ×</button></div><img id="bigface" alt=""><div class="bar"><button id="faceprev">← 이전</button><a id="faceget">PNG 받기 ↓</a><button id="facenext">다음 →</button></div></dialog>
@@ -38,11 +39,11 @@ $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
 function draw(){let kind=$('filter').value,query=$('q').value.replaceAll(' ','');let ids=titles.map((t,i)=>i).filter(i=>(kind==='a'||(kind==='b')===(i>=4&&i<54))&&titles[i].replaceAll(' ','').includes(query));$('count').textContent=ids.length+'장';$('grid').innerHTML=ids.slice(0,limit).map(i=>'<article class="card"><button aria-label="'+titles[i]+' 미리보기" onclick="show('+i+')"><img loading="lazy" alt="'+titles[i]+'" src="thumb/'+file(i)+'"></button><small>'+(i>=4&&i<54?'도안 '+num(i-3)+'　·　':'')+(i+1)+'쪽</small><strong>'+titles[i]+'</strong><a download="'+nameOf(i)+'" href="pages/'+file(i)+'">JPG 받기 ↓</a></article>').join('')||'다른 단어로 찾아보세요.';$('more').hidden=ids.length<=limit}
 $('filter').onchange=$('q').oninput=()=>{limit=12;draw()};$('more').onclick=()=>{limit+=12;draw()};draw();
 const m=$('month');for(let i=0;i<14;i++){let y=i<2?2026:2027,n=i<2?11+i:i-1;m.add(new Option(y+'년 '+n+'월',y+'-'+num(n)))}let now=new Date();m.value=now.getFullYear()+'-'+num(now.getMonth()+1);if(now.getFullYear()!==2027)m.selectedIndex=2;
-function updateSecond(){$('wall').src='cal/'+m.value+'-FHD.jpg';$('sizes').innerHTML=['FHD','QHD','4K'].map(s=>'<a download href="cal/'+m.value+'-'+s+'.jpg">'+s+' ↓</a>').join('')};
+function updateSecond(){$('wall').src='cal/'+m.value+'-FHD.jpg?v=2';$('sizes').innerHTML=['FHD','QHD','4K'].map(s=>'<a download href="cal/'+m.value+'-'+s+'.jpg?v=2">'+s+' ↓</a>').join('')};
 
 const pick=$('pick');for(let n=1;n<=12;n++)pick.add(new Option('2027년 '+n+'월',num(n)));
 if(now.getFullYear()===2027)pick.selectedIndex=now.getMonth();
-function updateFirst(){for(const k of ['pc','phone']){const a=$(k+'Link'),img=$(k),label=Number(pick.value)+'월 '+(k==='pc'?'PC':'휴대폰');img.src='2027/'+k+'-'+pick.value+'-sm.jpg';img.alt='2027년 '+label+' 달력';a.href='2027/'+k+'-'+pick.value+'.jpg';a.textContent=label+' 받기 ↓';a.download='2027년 '+label+'.jpg'}}
+function updateFirst(){for(const k of ['pc','phone']){const a=$(k+'Link'),img=$(k),label=Number(pick.value)+'월 '+(k==='pc'?'PC':'휴대폰');img.src='2027/'+k+'-'+pick.value+'-sm.jpg'+(k==='pc'?'?v=2':'');img.alt='2027년 '+label+' 달력';a.href='2027/'+k+'-'+pick.value+'.jpg'+(k==='pc'?'?v=2':'');a.textContent=label+' 받기 ↓';a.download='2027년 '+label+'.jpg'}}
 pick.onchange=()=>{m.value='2027-'+pick.value;updateFirst();updateSecond()};
 m.onchange=()=>{if(m.value.startsWith('2027-')){pick.value=m.value.slice(-2);updateFirst()}updateSecond()};pick.onchange()
 const names=["반가워요", "공원 청소", "안녕", "하트 포옹", "손하트", "감사합니다", "만세", "힘내요", "따뜻한 한 끼", "공부 도우미", "실천하는 친환경", "알림판", "활동 안내", "이동 지원", "벽화 그리기", "미용 봉사", "연탄 나눔", "에너지 절약", "물뿌리개", "정원 가꾸기", "탄소중립 교육", "발표", "분리배출", "지구 사랑", "탄소 발자국", "지구와 함께", "숲속 친구들", "나뭇잎 우산", "자원봉사자의 날", "손잡은 친구들", "축하해요", "박수", "마이크", "사진 찍기", "기록하기", "출동", "안전 조끼", "함께 만든 하트", "기념 배지"];
